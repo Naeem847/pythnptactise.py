@@ -74,27 +74,26 @@ print(lengthOfLongestSubstring("abcabcbb"))
 print(lengthOfLongestSubstring("bbbbb"))     
 print(lengthOfLongestSubstring("pwwkew"))    
 
-# leetcode practice question longestConsecutive from leetcode
+# leetcode practise questions
 class Solution:
-    def longestConsecutive(self, nums: list[int]) -> int:
-        s=set(nums)
-        longest=0
-        for x in s:
-            if x-1 not in s:
-                length=1
-                while x + length in s:
-                    length +=1
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
 
-                longest=max(longest,length)  
-        
-        return longest        
+        seen = {}
+
+        for i, num in enumerate(nums):
+
+            complement = target - num
+
+            if complement in seen:
+                return [seen[complement], i]
+
+            seen[num] = i
+
 
 sol = Solution()
-print(sol.longestConsecutive([100, 4, 200, 1, 3, 2]))              
-# leetcode practice question longestConsecutive from leetcode
-class Solution:
-    def sumOfThree(self, num: int) -> list[int]:
-        if num % 3 !=0:
-            return []
-        x_mid= num // 3
-        return [x_mid-1,x_mid,x_mid+1]
+
+
+nums = [2, 7, 11, 15]
+target = 9
+
+print(sol.twoSum(nums, target))
